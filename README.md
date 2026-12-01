@@ -33,7 +33,7 @@ To download the complete suite, use **Code → Download ZIP** on the repository 
 
 Sample libraries can need different amounts of MIDI advance for slow legato transitions, faster transitions, sustains and short attacks. SALT combines a **global negative Track Delay in Logic** with **positive delays inside Scripter**.
 
-1. Test the instrument's articulations and find the **highest articulation latency**. This is often a slow legato using long true legato transition samples.
+1. Test the instrument's articulations and find the **highest articulation latency**. This is often a slow legato using long true legato transition samples and complex scripting.
 2. In Logic's **Track Inspector**, set a negative Track Delay equal to that latency. For example: **−333 ms**.
 3. Set SALT's **`Track Delay [Leg 1st Note]` to the same magnitude, positively: 333 ms**. In SALT 3, this parameter is named `Track Delay [1st Note] (ms)`.
 4. Adjust the other articulation/transition delays as needed for the library and your system.
@@ -95,7 +95,7 @@ The Articulation IDs in the **Articulations** page are distinct from the control
 
 You can choose your own IDs in Logic's **1–255** range. Give each articulation a unique ID **within that Articulation Set**; the same number can be reused in another set. The IDs do not need to be consecutive or match the screenshots.
 
-**Why standardize IDs across libraries?** Articulation IDs are stored with the MIDI notes in a region. A consistent numbering scheme lets you copy a region to another instrument track and retain the intended articulation without repeatedly editing its notes' articulation assignments. For example, violin **spiccato** and oboe **staccatissimo** can share an ID when you deliberately map them to an equivalent musical role in your template.
+**Why standardize IDs across libraries?** Articulation IDs are stored with the MIDI notes in a region. A consistent numbering scheme lets you copy a region to another instrument track and retain the intended articulation without repeatedly editing its notes' articulation assignments. For example, oboe **staccatissimo** and violin **spiccato** (in case the violin doesn't have a staccatissimo articulation) can share an ID when you deliberately map them to an equivalent musical role in your template.
 
 For this to work, the **same ID must select the intended articulation in both tracks' Articulation Sets**, with each set providing the appropriate output mapping for its instrument. Logic carries the stored ID across; it does not infer equivalence from articulation names or similar playing techniques. Standardization is therefore optional for SALT itself, but useful when reusing MIDI regions across instruments and libraries.
 
